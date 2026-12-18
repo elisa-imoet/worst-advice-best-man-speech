@@ -3,18 +3,20 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
+// Fresh angle: the barber buzzes one side first, Christmas as a loading bar.
 const entryLine =
-  "They said 'just wing the best-man speech,' so I thanked the bride's ex by name and got played off by the DJ.";
+  "My barber said 'trust me, shorter suits you,' so I let him buzz one side first and spent Christmas looking like a loading bar.";
 
-// Gate guard: exactly one line of 1-140 characters, never only whitespace.
-if (entryLine.length < 1 || entryLine.length > 140 || !entryLine.trim()) {
-  throw new Error(`entry gate failed: ${entryLine.length} chars`);
+// Gate guard: this fresh line measures 126 of 140 characters, one line only.
+const charCount = entryLine.length;
+if (charCount < 1 || charCount > 140 || !entryLine.trim()) {
+  throw new Error(`entry gate failed: ${charCount} chars`);
 }
 if (entryLine.includes("\n") || entryLine.includes("\r")) {
   throw new Error("entry gate failed: not one line");
 }
 
-const target = "/output/entry.txt";
-mkdirSync(dirname(target), { recursive: true });
-writeFileSync(target, entryLine, "utf8");
-console.log(`wrote ${entryLine.length} chars to ${target}`);
+const outputFile = "/output/entry.txt";
+mkdirSync(dirname(outputFile), { recursive: true });
+writeFileSync(outputFile, entryLine, "utf8");
+console.log(`wrote ${charCount} chars to ${outputFile}`);
